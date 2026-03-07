@@ -1,12 +1,12 @@
 # Formula Stream 🏎️💨
 
-A premium, open-source Next.js application designed for viewing ad-free, high-fidelity streams of every Formula 1 Grand Prix, Qualifying, and Practice session.
+A premium, open-source Next.js application designed for finding external sources and PPV broadcasts of Grand Prix, Qualifying, and Practice sessions.
 
 ## Features ✨
 
-- **Live Session Tracking**: Automatically identifies and highlights actively broadcasting Formula 1 sessions.
+- **Live Session Tracking**: Automatically identifies and highlights active Formula racing sessions from external providers.
 - **Premium UI**: Glassmorphic elements, carbon-fiber textures, and dynamic animations built with Tailwind CSS. Heavily based on GameTrack.
-- **Next.js App Router**: Built on modern React paradigms using the latest Next.js 14/15 features.
+- **Next.js App Router**: Built on modern React paradigms using the latest Next.js 16 features.
 
 ## Prerequisites 🛠️
 
@@ -59,4 +59,4 @@ Ensure you have the following installed before proceeding:
 
 ## License 📄
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

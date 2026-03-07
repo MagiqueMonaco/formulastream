@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 import Navigation from "@/components/Navigation";
 
 export const metadata: Metadata = {
-  title: "Formula Stream | Premium Ad-Free F1",
-  description: "Watch your favorite live Formula 1 streams without interruptions.",
+  title: "Formula Stream | External Sources & PPV",
+  description: "Find external sources and Pay-Per-View broadcasts for your favorite motorsport events.",
 };
 
 export default function RootLayout({

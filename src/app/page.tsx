@@ -75,7 +75,7 @@ export default async function Home() {
           </h1>
 
           <p className="text-base md:text-lg text-zinc-400 mb-6 max-w-xl leading-relaxed font-medium">
-            Experience ad-free, high-fidelity streams of every Grand Prix, Qualifying, and Practice session. The paddock awaits.
+            Find external sources and PPV broadcasts for every Grand Prix, Qualifying, and Practice session. The paddock awaits.
           </p>
 
           <div className="flex flex-wrap gap-4">
