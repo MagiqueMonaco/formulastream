@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 import Navigation from "@/components/Navigation";
+import { TimeProvider } from "@/context/TimeContext";
 
 export const metadata: Metadata = {
   title: "Formula Stream | External Sources & PPV",
@@ -29,16 +30,18 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
-        <Navigation />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {children}
-        </main>
-        <footer className="w-full border-t border-white/5 py-8 mt-auto relative">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-          <p className="text-center text-zinc-500 text-sm font-medium tracking-wide">
-            Made with ❤️ using PPV
-          </p>
-        </footer>
+        <TimeProvider>
+          <Navigation />
+          <main className="flex-1 w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            {children}
+          </main>
+          <footer className="w-full border-t border-white/5 py-8 mt-auto relative">
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+            <p className="text-center text-zinc-500 text-sm font-medium tracking-wide">
+              Made with ❤️ using PPV
+            </p>
+          </footer>
+        </TimeProvider>
       </body>
     </html>
   );

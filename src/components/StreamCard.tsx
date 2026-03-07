@@ -3,10 +3,11 @@ import Link from 'next/link';
 
 interface StreamCardProps {
     stream: PpvStream;
-    timezone?: 'local' | 'utc';
+    timezone?: 'local' | 'utc' | 'track';
+    trackTimezone?: string;
 }
 
-export default function StreamCard({ stream, timezone = 'utc' }: StreamCardProps) {
+export default function StreamCard({ stream, timezone = 'utc', trackTimezone = 'UTC' }: StreamCardProps) {
     const isLive = stream.always_live === 1 || (Date.now() / 1000 >= stream.starts_at && Date.now() / 1000 <= stream.ends_at);
     const streamUrl = `/${encodeURIComponent(stream.category_name)}/${stream.uri_name}`;
 
@@ -15,9 +16,9 @@ export default function StreamCard({ stream, timezone = 'utc' }: StreamCardProps
     const timeOptions: Intl.DateTimeFormatOptions = {
         hour: '2-digit',
         minute: '2-digit',
-        timeZone: timezone === 'utc' ? 'UTC' : undefined,
+        timeZone: timezone === 'utc' ? 'UTC' : timezone === 'track' ? trackTimezone : undefined,
     };
-    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : '');
+    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : timezone === 'track' ? ' Track' : '');
     const isSoon = !isLive && (stream.starts_at - (Date.now() / 1000)) < 3600; // starts in less than an hour
 
     return (

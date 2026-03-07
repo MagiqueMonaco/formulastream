@@ -1,9 +1,14 @@
 import { getStreams } from '@/services/ppv';
+import { getNextRace } from '@/services/f1';
 import StreamsList from '@/components/StreamsList';
+import SessionCountdown from '@/components/SessionCountdown';
 import Link from 'next/link';
 
 export default async function Home() {
-  const data = await getStreams();
+  const [data, nextRace] = await Promise.all([
+    getStreams(),
+    getNextRace()
+  ]);
 
   if (!data || !data.success) {
     return (
@@ -50,7 +55,7 @@ export default async function Home() {
   return (
     <div className="space-y-16 pb-24">
       {/* Hero Section */}
-      <section className="relative rounded-[2rem] overflow-hidden border border-white/10 bg-zinc-950 px-8 py-8 md:py-12 mb-10 shadow-[0_20px_60px_-15px_rgba(225,6,0,0.15)] group">
+      <section className="relative rounded-[2rem] overflow-hidden border border-white/10 bg-zinc-950 p-6 md:p-8 lg:p-12 mb-10 shadow-[0_20px_60px_-15px_rgba(225,6,0,0.15)] group">
         {/* Background Images & Textures */}
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1540747913346-19e32fc3e629?q=80&w=2690&auto=format&fit=crop')] opacity-[0.03] bg-cover bg-center mix-blend-screen group-hover:scale-105 transition-transform duration-1000"></div>
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 mix-blend-overlay"></div>
@@ -58,40 +63,52 @@ export default async function Home() {
         <div className="absolute inset-y-0 right-0 w-2/3 bg-gradient-to-l from-zinc-950 via-zinc-950/20 to-transparent"></div>
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-red-600/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen"></div>
 
-        <div className="relative z-10 max-w-3xl pl-4 md:pl-8">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-600/10 border border-red-500/20 text-red-500 text-[11px] font-black uppercase tracking-widest mb-6 backdrop-blur-md shadow-[0_0_15px_rgba(225,6,0,0.2)]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
-            </span>
-            Live Broadcast
+        <div className="relative z-10 flex flex-col lg:flex-row gap-8 lg:gap-12 items-center lg:items-end">
+          <div className="flex-1 max-w-2xl w-full">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-red-600/10 border border-red-500/20 text-red-500 text-[11px] font-black uppercase tracking-widest mb-6 backdrop-blur-md shadow-[0_0_15px_rgba(225,6,0,0.2)]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-red-600"></span>
+              </span>
+              Live Broadcast
+            </div>
+
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter mb-4 leading-[0.9]">
+              THE PINNACLE <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-400 italic pr-4">
+                OF MOTORSPORT
+              </span>
+            </h1>
+
+            <p className="text-sm md:text-base text-zinc-400 mb-6 max-w-lg leading-relaxed font-medium">
+              Find external sources and PPV broadcasts for every Grand Prix, Qualifying, and Practice session. The paddock awaits.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <Link href={watchLiveHref} className="px-5 py-3 rounded-xl bg-gradient-to-br from-red-600 to-red-700 text-white text-sm font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(225,6,0,0.3)] hover:shadow-[0_0_40px_rgba(225,6,0,0.5)] hover:scale-105 border border-red-500/50 flex items-center gap-2 group/btn">
+                Watch Live
+                <svg className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </Link>
+              <a href="https://www.formula1.com/en/racing/2026.html" target="_blank" rel="noopener noreferrer" className="px-5 py-3 rounded-xl glass hover:bg-white/10 text-white text-sm font-bold uppercase tracking-widest transition-all flex items-center gap-2">
+                Race Calendar
+                <svg className="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white tracking-tighter mb-4 leading-[0.9]">
-            THE PINNACLE <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-red-400 italic pr-4">
-              OF MOTORSPORT
-            </span>
-          </h1>
-
-          <p className="text-base md:text-lg text-zinc-400 mb-6 max-w-xl leading-relaxed font-medium">
-            Find external sources and PPV broadcasts for every Grand Prix, Qualifying, and Practice session. The paddock awaits.
-          </p>
-
-          <div className="flex flex-wrap gap-4">
-            <Link href={watchLiveHref} className="px-5 py-3 rounded-xl bg-gradient-to-br from-red-600 to-red-700 text-white text-sm font-black uppercase tracking-widest transition-all shadow-[0_0_20px_rgba(225,6,0,0.3)] hover:shadow-[0_0_40px_rgba(225,6,0,0.5)] hover:scale-105 border border-red-500/50 flex items-center gap-2 group/btn">
-              Watch Live
-              <svg className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
-            </Link>
-            <a href="https://www.formula1.com/en/racing/2026.html" target="_blank" rel="noopener noreferrer" className="px-5 py-3 rounded-xl glass hover:bg-white/10 text-white text-sm font-bold uppercase tracking-widest transition-all flex items-center gap-2">
-              Race Calendar
-              <svg className="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
+          {/* Embedded Session Countdown */}
+          {nextRace && (
+            <div className="w-full lg:w-[450px] xl:w-[500px] flex-shrink-0">
+              <div className="glass-card rounded-2xl p-4 md:p-6 border border-white/10 bg-zinc-950/60 backdrop-blur-xl shadow-2xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-red-600/20 rounded-full blur-[60px] pointer-events-none mix-blend-screen"></div>
+                <SessionCountdown race={nextRace} />
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Decorative Grid Lines */}
