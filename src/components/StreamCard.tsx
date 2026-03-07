@@ -3,15 +3,21 @@ import Link from 'next/link';
 
 interface StreamCardProps {
     stream: PpvStream;
+    timezone?: 'local' | 'utc';
 }
 
-export default function StreamCard({ stream }: StreamCardProps) {
+export default function StreamCard({ stream, timezone = 'utc' }: StreamCardProps) {
     const isLive = stream.always_live === 1 || (Date.now() / 1000 >= stream.starts_at && Date.now() / 1000 <= stream.ends_at);
     const streamUrl = `/${encodeURIComponent(stream.category_name)}/${stream.uri_name}`;
 
     // Format time
     const startDate = new Date(stream.starts_at * 1000);
-    const timeString = startDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeOptions: Intl.DateTimeFormatOptions = {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: timezone === 'utc' ? 'UTC' : undefined,
+    };
+    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : '');
     const isSoon = !isLive && (stream.starts_at - (Date.now() / 1000)) < 3600; // starts in less than an hour
 
     return (

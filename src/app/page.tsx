@@ -1,5 +1,5 @@
 import { getStreams } from '@/services/ppv';
-import StreamCard from '@/components/StreamCard';
+import StreamsList from '@/components/StreamsList';
 import Link from 'next/link';
 
 export default async function Home() {
@@ -118,11 +118,7 @@ export default async function Home() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8">
-          {f1Streams.map((stream) => (
-            <StreamCard key={stream.id} stream={stream} />
-          ))}
-        </div>
+        <StreamsList f1Streams={f1Streams} />
 
         {f1Streams.length === 0 && (
           <div className="glass rounded-3xl p-16 text-center border-dashed border-white/10 flex flex-col items-center relative overflow-hidden">
