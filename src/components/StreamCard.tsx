@@ -18,7 +18,7 @@ export default function StreamCard({ stream, timezone = 'utc', trackTimezone = '
         minute: '2-digit',
         timeZone: timezone === 'utc' ? 'UTC' : timezone === 'track' ? trackTimezone : undefined,
     };
-    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : timezone === 'track' ? ' Track' : '');
+    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : '');
     const isSoon = !isLive && (stream.starts_at - (Date.now() / 1000)) < 3600; // starts in less than an hour
 
     return (
@@ -74,7 +74,7 @@ export default function StreamCard({ stream, timezone = 'utc', trackTimezone = '
                     </div>
 
                     <div className="mt-auto pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-y-2">
-                        <div className="flex items-center text-sm font-medium text-zinc-400">
+                        <div className="flex items-center text-sm uppercase font-medium text-zinc-400">
                             <svg className="w-4 h-4 mr-1.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                             </svg>

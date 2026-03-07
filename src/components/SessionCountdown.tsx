@@ -162,13 +162,15 @@ export default function SessionCountdown({ race }: SessionCountdownProps) {
                             </div>
 
                             <div className="text-right w-1/3 min-w-[100px]">
-                                <p className={`text-xs font-medium ${isFinished ? 'text-zinc-600' : 'text-zinc-400'}`}>
-                                    {session.startTime.toLocaleTimeString(timezone === 'track' ? 'en-US' : [], {
-                                        hour: '2-digit',
-                                        minute: '2-digit',
+                                <p className={`text-xs font-medium uppercase ${isFinished ? 'text-zinc-600' : 'text-zinc-400'}`}>
+                                    {session.startTime.toLocaleString('en-US', {
                                         weekday: 'short',
+                                        month: 'short',
+                                        day: 'numeric',
+                                        hour: 'numeric',
+                                        minute: '2-digit',
                                         timeZone: timezone === 'track' ? trackTimezone : undefined
-                                    })}
+                                    }).replace(',', ' ')}
                                 </p>
                             </div>
                         </div>

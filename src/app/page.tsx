@@ -91,12 +91,12 @@ export default async function Home() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </Link>
-              <a href="https://www.formula1.com/en/racing/2026.html" target="_blank" rel="noopener noreferrer" className="px-5 py-3 rounded-xl glass hover:bg-white/10 text-white text-sm font-bold uppercase tracking-widest transition-all flex items-center gap-2">
+              <Link href="/calendar" className="px-5 py-3 rounded-xl glass hover:bg-white/10 text-white text-sm font-bold uppercase tracking-widest transition-all flex items-center gap-2">
                 Race Calendar
                 <svg className="w-4 h-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                 </svg>
-              </a>
+              </Link>
             </div>
           </div>
 

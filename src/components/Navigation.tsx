@@ -38,9 +38,15 @@ export default function Navigation() {
                         <div className="ml-10 flex items-center space-x-1 p-1 bg-zinc-900/50 rounded-full border border-white/5">
                             <Link
                                 href="/"
-                                className="text-white bg-zinc-800/80 px-4 py-2 rounded-full text-sm font-semibold shadow-sm transition-all border border-white/5"
+                                className="text-white hover:bg-zinc-800/50 px-4 py-2 rounded-full text-sm font-semibold transition-all"
                             >
                                 Live Streams
+                            </Link>
+                            <Link
+                                href="/calendar"
+                                className="text-white hover:bg-zinc-800/50 px-4 py-2 rounded-full text-sm font-semibold transition-all"
+                            >
+                                Race Calendar
                             </Link>
                         </div>
                     </div>
