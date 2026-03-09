@@ -25,7 +25,7 @@ export default async function Home() {
   }
 
   // Filter for Motorsport/Formula 1 streams
-  const formulaCategory = data.streams.find((cat) =>
+  const formulaCategories = data.streams.filter((cat) =>
     cat.category.toLowerCase().includes('motorsport') ||
     cat.category.toLowerCase().includes('formula') ||
     cat.category.toLowerCase().includes('f1') ||
@@ -33,20 +33,19 @@ export default async function Home() {
   );
 
   // Filter individual streams just in case the category has more than F1
-  let f1Streams = formulaCategory ? formulaCategory.streams : [];
-
-  if (formulaCategory && formulaCategory.category.toLowerCase() === 'motorsport') {
-    const specificF1 = f1Streams.filter(s =>
-      s.name.toLowerCase().includes('formula') ||
-      s.name.toLowerCase().includes('f1') ||
-      s.name.toLowerCase().includes('prix') ||
-      s.name.toLowerCase().includes('qualifying') ||
-      s.name.toLowerCase().includes('practice')
-    );
-    if (specificF1.length > 0) {
-      f1Streams = specificF1;
+  let f1Streams = formulaCategories.flatMap(cat => {
+    const catLower = cat.category.toLowerCase();
+    if (catLower.includes('motorsport') && !catLower.includes('formula') && !catLower.includes('f1')) {
+      return cat.streams.filter(s =>
+        s.name.toLowerCase().includes('formula') ||
+        s.name.toLowerCase().includes('f1') ||
+        s.name.toLowerCase().includes('prix') ||
+        s.name.toLowerCase().includes('qualifying') ||
+        s.name.toLowerCase().includes('practice')
+      );
     }
-  }
+    return cat.streams;
+  });
 
   // Find active stream or fall back to default
   const activeStream = f1Streams.find(s => s.always_live === 1 || (Date.now() / 1000 >= s.starts_at && Date.now() / 1000 <= s.ends_at));

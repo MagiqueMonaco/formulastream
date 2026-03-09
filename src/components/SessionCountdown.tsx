@@ -149,7 +149,7 @@ export default function SessionCountdown({ race }: SessionCountdownProps) {
                             <div className="flex-1 flex justify-center text-center">
                                 {isUpcoming && (
                                     <div className="hidden sm:block">
-                                        <p className="font-mono text-sm font-bold text-white tracking-widest tabular-nums leading-none">
+                                        <p className="font-mono text-sm font-bold text-white tracking-widest tabular-nums leading-none whitespace-nowrap">
                                             {formatCountdown(session.startTime)}
                                         </p>
                                     </div>
