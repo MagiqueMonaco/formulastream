@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
+import packageJson from "../../package.json";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,19 +30,53 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <TimeProvider>
-          <Navigation />
-          <main className="flex-1 w-full max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            {children}
-          </main>
-          <footer className="w-full border-t border-white/5 py-8 mt-auto relative">
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-            <p className="text-center text-zinc-500 text-sm font-medium tracking-wide">
-              Made with ❤️ using PPV
-            </p>
-          </footer>
+          <div className="flex min-h-screen flex-col">
+            <Navigation />
+            <main className="flex-1 py-8 sm:py-10">{children}</main>
+            <footer className="border-t border-[var(--border)] py-8">
+              <div className="page-shell grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)]">
+                <div className="space-y-3">
+                  <h2 className="text-base font-semibold tracking-tight text-[var(--foreground)]">
+                    Formula Stream
+                  </h2>
+                  <p className="text-sm text-[var(--muted-foreground)]">
+                    Version {packageJson.version}
+                  </p>
+                  <p className="max-w-md text-sm leading-6 text-[var(--muted-foreground)]">
+                    Watch current Formula 1 listings, check the next race weekend,
+                    and move between streams and schedule pages without losing context.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h2 className="text-base font-semibold tracking-tight text-[var(--foreground)]">
+                    Navigation
+                  </h2>
+                  <nav className="flex flex-col gap-2 text-sm text-[var(--muted-foreground)]">
+                    <Link href="/" className="hover:text-[var(--foreground)]">
+                      Streams
+                    </Link>
+                    <Link href="/calendar" className="hover:text-[var(--foreground)]">
+                      Calendar
+                    </Link>
+                  </nav>
+                </div>
+
+                <div className="space-y-3">
+                  <h2 className="text-base font-semibold tracking-tight text-[var(--foreground)]">
+                    Data
+                  </h2>
+                  <div className="space-y-2 text-sm leading-6 text-[var(--muted-foreground)]">
+                    <p>Schedule data from Jolpica.</p>
+                    <p>Stream listings from PPV.</p>
+                  </div>
+                </div>
+              </div>
+            </footer>
+          </div>
         </TimeProvider>
       </body>
     </html>

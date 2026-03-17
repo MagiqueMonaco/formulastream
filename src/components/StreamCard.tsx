@@ -1,93 +1,109 @@
-import { PpvStream } from '../types/ppv';
-import Link from 'next/link';
+import Link from "next/link";
+import StatusBadge from "@/components/StatusBadge";
+import { PpvStream } from "@/types/ppv";
+import {
+  getCoverageLabel,
+  getStreamPresentation,
+  getStreamStatus,
+} from "@/utils/streamPresentation";
 
 interface StreamCardProps {
-    stream: PpvStream;
-    timezone?: 'local' | 'utc' | 'track';
-    trackTimezone?: string;
+  stream: PpvStream;
+  timezone?: "local" | "track";
+  trackTimezone?: string;
 }
 
-export default function StreamCard({ stream, timezone = 'utc', trackTimezone = 'UTC' }: StreamCardProps) {
-    const isLive = stream.always_live === 1 || (Date.now() / 1000 >= stream.starts_at && Date.now() / 1000 <= stream.ends_at);
-    const streamUrl = `/${encodeURIComponent(stream.category_name)}/${stream.uri_name}`;
+export default function StreamCard({
+  stream,
+  timezone = "track",
+  trackTimezone = "UTC",
+}: StreamCardProps) {
+  const now = Date.now() / 1000;
+  const streamUrl = `/${encodeURIComponent(stream.category_name)}/${stream.uri_name}`;
+  const session = getStreamPresentation(stream);
+  const status = getStreamStatus(stream, now);
 
-    // Format time
-    const startDate = new Date(stream.starts_at * 1000);
-    const timeOptions: Intl.DateTimeFormatOptions = {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: timezone === 'utc' ? 'UTC' : timezone === 'track' ? trackTimezone : undefined,
-    };
-    const timeString = startDate.toLocaleTimeString('en-US', timeOptions) + (timezone === 'utc' ? ' UTC' : '');
-    const isSoon = !isLive && (stream.starts_at - (Date.now() / 1000)) < 3600; // starts in less than an hour
+  const startDate = new Date(stream.starts_at * 1000);
+  const timeString = startDate.toLocaleString("en-US", {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: timezone === "track" ? trackTimezone : undefined,
+  });
 
-    return (
-        <Link href={streamUrl} className="group block h-full">
-            <div className="glass-card flex flex-col h-full rounded-2xl overflow-hidden border border-white/5 bg-zinc-900/40 transition-all duration-300 relative">
-
-                {/* Active Hover Glow */}
-                <div className="absolute -inset-px rounded-2xl bg-gradient-to-b from-red-600/30 to-transparent opacity-0 group-hover:opacity-100 blur-sm transition-opacity duration-500 pointer-events-none"></div>
-
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-black z-10">
-                    <img
-                        src={stream.poster}
-                        alt={stream.name}
-                        className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                        loading="lazy"
-                    />
-                    {/* Dark gradient overlay for typography readability */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
-
-                    {/* Top Status Indicators */}
-                    <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
-                        {isLive ? (
-                            <div className="flex items-center bg-red-600 text-white text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-sm shadow-xl drop-shadow-[0_0_10px_rgba(225,6,0,0.8)]">
-                                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse mr-2"></span>
-                                LIVE
-                            </div>
-                        ) : isSoon ? (
-                            <div className="bg-orange-500 text-white text-[11px] uppercase tracking-wider font-extrabold px-3 py-1.5 rounded-sm shadow-lg">
-                                STARTING SOON
-                            </div>
-                        ) : (
-                            <div className="bg-zinc-800/90 backdrop-blur-md text-zinc-300 text-[11px] uppercase tracking-wider font-bold px-3 py-1.5 rounded-sm shadow-lg border border-white/10">
-                                UPCOMING
-                            </div>
-                        )}
-                        {stream.always_live === 1 && (
-                            <div className="bg-zinc-900/90 backdrop-blur-md text-red-500 border border-red-500/30 text-[11px] uppercase tracking-wider font-bold px-3 py-1.5 rounded-sm shadow-lg">
-                                24/7
-                            </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Content Section */}
-                <div className="p-5 flex flex-col flex-grow relative z-10 bg-gradient-to-b from-zinc-950/50 to-zinc-950/90">
-                    <div className="mb-3">
-                        <span className="text-red-500 text-xs font-bold tracking-widest uppercase mb-1 block">
-                            {stream.category_name}
-                        </span>
-                        <h3 className="font-bold text-zinc-100 text-[17px] leading-snug group-hover:text-red-400 transition-colors line-clamp-2">
-                            {stream.name}
-                        </h3>
-                    </div>
-
-                    <div className="mt-auto pt-4 border-t border-white/5 flex flex-wrap items-center justify-between gap-y-2">
-                        <div className="flex items-center text-sm uppercase font-medium text-zinc-400">
-                            <svg className="w-4 h-4 mr-1.5 text-zinc-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            {timeString}
-                        </div>
-                        {stream.tag && (
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 bg-zinc-800/80 px-2 py-1 rounded-sm border border-white/10">
-                                {stream.tag}
-                            </span>
-                        )}
-                    </div>
-                </div>
+  return (
+    <Link href={streamUrl} className="group block h-full">
+      <article className="surface interactive-card flex h-full flex-col overflow-hidden">
+        <div className="aspect-[16/9] border-b border-[var(--border)] bg-[var(--surface-muted)] p-4 transition-colors duration-150 group-hover:bg-[#171717]">
+          <div className="flex h-full flex-col">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <p className="text-xs text-[var(--muted-foreground)]">
+                  {stream.category_name}
+                </p>
+                <p className="text-xs text-[var(--muted-foreground)]">
+                  {getCoverageLabel(stream)}
+                </p>
+              </div>
+              <span
+                className="h-2 w-12 rounded-[4px] opacity-80 transition-opacity duration-150 group-hover:opacity-100"
+                style={{ backgroundColor: session.accent }}
+              />
             </div>
-        </Link>
-    );
+
+            <div className="mt-auto">
+              <p className="text-sm text-[var(--muted-foreground)]">{session.label}</p>
+              <p
+                className="mt-1 text-[2rem] font-semibold leading-none tracking-tight transition-colors duration-150"
+                style={{ color: session.accent }}
+              >
+                {session.code}
+              </p>
+            </div>
+
+            <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-3">
+              <div>
+                <p className="text-xs text-[var(--muted-foreground)]">Starts</p>
+                <p className="mt-1 text-sm text-[var(--foreground)]">{timeString}</p>
+              </div>
+              <div>
+                <p className="text-xs text-[var(--muted-foreground)]">Clock</p>
+                <p className="mt-1 text-sm text-[var(--foreground)]">
+                  {timezone === "track" ? "Track time" : "Local time"}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-1 flex-col gap-4 p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <StatusBadge label={status.label} tone={status.tone} />
+            {stream.always_live === 1 ? (
+              <StatusBadge label="Weekend feed" tone="muted" />
+            ) : null}
+          </div>
+
+          <div className="space-y-1">
+            <h3 className="text-base font-semibold leading-6 tracking-tight text-[var(--foreground)] transition-colors duration-150 group-hover:text-white">
+              {stream.name}
+            </h3>
+            {stream.tag ? (
+              <p className="text-sm text-[var(--muted-foreground)]">{stream.tag}</p>
+            ) : (
+              <p className="text-sm text-[var(--muted-foreground)]">
+                {stream.category_name}
+              </p>
+            )}
+          </div>
+
+          <div className="mt-auto flex items-center justify-between gap-4 border-t border-[var(--border)] pt-4 text-sm text-[var(--muted-foreground)] transition-colors duration-150 group-hover:text-[var(--foreground)]">
+            <span>{timeString}</span>
+            <span>{status.label}</span>
+          </div>
+        </div>
+      </article>
+    </Link>
+  );
 }
